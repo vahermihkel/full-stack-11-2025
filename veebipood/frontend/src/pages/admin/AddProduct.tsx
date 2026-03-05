@@ -10,17 +10,18 @@ function AddProduct() {
   const [categories, setCategories] = useState<Category[]>([]);
 
   useEffect(() => {
-     fetch("http://localhost:8080/categories") 
+     fetch(import.meta.env.VITE_HOSTING_URL + "/categories") 
       .then(res => res.json())    
       .then(json => setCategories(json))   
   }, []);
 
   function addProduct() {
-    fetch("http://localhost:8080/products", {
+    fetch(import.meta.env.VITE_HOSTING_URL + "/products", {
       method: "POST",
       body: JSON.stringify(product),
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        // "Authorization": "Bearer 123"
       }
     }).then(res => res.json())
     .then(() => toast.success("Edukalt toode lisatud"))

@@ -21,6 +21,8 @@ public class Order {
     private Long id;
     private Date created;
     private double total;
+    private String parcelMachine;
+    private PaymentState paymentState;
 
     @ManyToOne
     private Person person;
